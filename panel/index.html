@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'">
+<link rel="icon" href="data:,"><title>Sound Ground</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="brand">soundground<span>.</span></div>
+ <div class="tools"><button id="orbit" data-icon="orbit" title="Orbit view"></button><button id="undo" title="Undo" data-icon="undo"></button><button id="redo" title="Redo" data-icon="redo"></button><i></i><button id="reset" title="Reset controls" data-icon="reset"></button><button id="settings" title="Timeline options" data-icon="sliders"></button></div>
+</header>
+<nav>
+ <button data-page="layers" data-icon="layers">Layers</button>
+ <button data-page="tweak" data-icon="wave">Tweak</button>
+ <button data-page="tone" data-icon="tone">Tone</button>
+ <button data-page="specials" data-icon="spark">Specials</button>
+</nav>
+<main>
+ <section id="options" hidden>
+  <div class="row"><strong>Timeline</strong><button id="close" data-icon="close" title="Close"></button></div>
+  <label>Audio track<select id="track"><option value="0">Auto · first free</option></select></label>
+  <p id="host"></p>
+  <p>ADD places a WAV at the playhead. Keep the Sound Ground folder in Documents with your project media.</p>
+ </section>
+ <section id="specials">
+  <div class="row title"><button id="back" data-icon="left">Specials</button><h1>whoosh</h1></div>
+  <div class="row preset">
+   <button id="prev" data-icon="left" title="Previous path"></button>
+   <button id="pathName" title="Next path">Fly past</button>
+   <button id="next" data-icon="right" title="Next path"></button>
+   <div class="tools"><button id="flip" data-icon="flip" title="Mirror path"></button><button id="draw" class="on" data-icon="pen" title="Enable or bypass motion"></button><button id="dice" data-icon="dice" title="Random path"></button></div>
+  </div>
+  <div class="row"><div><small>/ Flight path</small><strong>Draw how it passes you</strong></div><em>Drag across the field</em></div>
+  <div id="field">
+   <canvas id="map" aria-label="Draw a spatial path"></canvas>
+   <b class="front">Front</b><b class="behind">Behind</b><b class="left">Left</b><b class="right">Right</b>
+   <div class="listener"><i></i>You</div>
+  </div>
+ </section>
+ <section class="wave"><canvas id="wave" aria-label="Waveform"></canvas><div class="row"><span id="sound"></span><span id="time"></span></div></section>
+ <section id="stack">
+  <div class="row"><div><small>/ Layers</small><strong id="stackTitle">Stack another whoosh on top</strong></div><button id="layer" data-icon="plus">Layer</button></div>
+  <div id="rows"></div>
+ </section>
+ <section id="library">
+  <div class="row"><div><small>/ Available layers</small><strong id="selection"></strong></div><select id="group" aria-label="Sound category"></select></div>
+  <div id="sounds"></div>
+  <div class="row imports"><em>Or add your own sound</em><button id="selected">Selected clip</button><button id="open">Open file</button></div>
+  <input type="file" id="file" accept="audio/*,.wav,.aif,.aiff,.mp3" hidden>
+ </section>
+ <section id="shape"><small>/ Shape</small><strong>Speed, distance and size</strong><div id="motionControls"></div></section>
+ <section id="tweak" hidden><small>/ Tweak</small><strong>Envelope and space</strong><div id="tweakControls"></div></section>
+ <section id="tonePage" hidden><small>/ Tone</small><strong>Pitch, color and stereo</strong><div id="toneControls"></div></section>
+</main>
+<footer>
+ <div class="row transport">
+  <button id="play" class="solid" data-icon="play">Play</button>
+  <button id="loop" data-icon="loop" title="Loop"></button>
+  <button id="reverse">Reverse</button>
+  <button id="save" data-icon="save" title="Export WAV"></button>
+  <button id="shuffle">Shuffle</button>
+  <button id="add" class="solid" data-icon="plus">Add</button>
+ </div>
+ <div class="row info"><span id="status" role="status">Loading sounds…</span><span id="meter"></span></div>
+</footer>
+<script src="bank.js"></script><script src="bridge.js"></script><script src="audio.js"></script><script src="app.js"></script>
+</body></html>
